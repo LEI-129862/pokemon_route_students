@@ -33,10 +33,19 @@ class PokemonGame:
     # --------------------------------
 
     def total_attack(self, attacker_types, defender_types):
+        max_effect = 0
+        for i in attacker_types:
+            current_effect = 1
+            for j in defender_types:
+                query_result = list(self.prolog.query(f"attack({i}, {j}, Effect)"))   
+                if query_result:
+                    efeito = query_result[0]['Effect']
+                    current_effect *= efeito
+                
+            if current_effect > max_effect:
+                max_effect = current_effect
 
-        # TO DO
-
-        return 0
+        return max_effect
 
     # --------------------------------
 
