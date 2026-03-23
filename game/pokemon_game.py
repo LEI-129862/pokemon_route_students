@@ -37,7 +37,7 @@ class PokemonGame:
         for i in attacker_types:
             current_effect = 1
             for j in defender_types:
-                query_result = list(self.prolog.query(f"attack({i}, {j}, Effect)"))   
+                query_result = list(self.prolog.query(f"attack({i}, {j}, Effect)"))   # todos os efeitos correspondentes
                 if query_result:
                     efeito = query_result[0]['Effect']
                     current_effect *= efeito
