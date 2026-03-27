@@ -14,12 +14,12 @@ adjacent(X, Y, NX, NY) :-
     between(0, 4, NY).       %  NY entre 0 e 4
 
 % buscar elemento duma lista
-elemento_indice(0,[H|_],H)
+elemento_indice(0,[H|_],H).
 
 elemento_indice(N,[_|T],H) :-
     N > 0,
     N1 is N - 1,
-    elemento_indice(N1, Cauda, Elemento).
+    elemento_indice(N1, T, H).
 
 
 next_rooms(X,Y,Rooms) :-
