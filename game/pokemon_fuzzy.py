@@ -22,7 +22,7 @@ def calculate_prob(level_input, effect_input):
     equalFP = np.array([0,0.2,0.4,0.6,0.8,1,0.8,0.6,0.4,0.2,0])
     levelDiff['equal'] = equalFP
 
-    highAdvantageFP = np.array([0,0,0,0,0.2,0.4,0.6,0.8,1,1])
+    highAdvantageFP = np.array([0,0,0,0,0,0.2,0.4,0.6,0.8,1,1])
     levelDiff['highAdvantage'] = highAdvantageFP
 
     #Funções de pertença do efeito
@@ -43,19 +43,19 @@ def calculate_prob(level_input, effect_input):
     mediumFP = np.array([0,0.2,0.4,0.6,0.8,1,0.8,0.6,0.4,0.2,0])
     winProb['medium'] = mediumFP
 
-    highFP = np.array([0,0,0,0,0.2,0.4,0.6,0.8,1,1])
+    highFP = np.array([0,0,0,0,0,0.2,0.4,0.6,0.8,1,1])
     winProb['high'] = highFP
 
     # Regras fuzzy
-    rule1 = ctrl.Rule(levelDiff['low_advantage'] & effect['weak'], winProb['low'])
-    rule2 = ctrl.Rule(levelDiff['low_advantage'] & effect['normal'], winProb['low'])
-    rule3 = ctrl.Rule(levelDiff['low_advantage'] & effect['strong'], winProb['medium'])
+    rule1 = ctrl.Rule(levelDiff['lowAdvantage'] & effect['weak'], winProb['low'])
+    rule2 = ctrl.Rule(levelDiff['lowAdvantage'] & effect['normal'], winProb['low'])
+    rule3 = ctrl.Rule(levelDiff['lowAdvantage'] & effect['strong'], winProb['medium'])
     rule4 = ctrl.Rule(levelDiff['equal'] & effect['weak'], winProb['low'])
     rule5 = ctrl.Rule(levelDiff['equal'] & effect['normal'], winProb['medium'])
     rule6 = ctrl.Rule(levelDiff['equal'] & effect['strong'], winProb['high'])
-    rule7 = ctrl.Rule(levelDiff['high_advantage'] & effect['weak'], winProb['medium'])
-    rule8 = ctrl.Rule(levelDiff['high_advantage'] & effect['normal'], winProb['high'])
-    rule9 = ctrl.Rule(levelDiff['high_advantage'] & effect['strong'], winProb['high'])
+    rule7 = ctrl.Rule(levelDiff['highAdvantage'] & effect['weak'], winProb['medium'])
+    rule8 = ctrl.Rule(levelDiff['highAdvantage'] & effect['normal'], winProb['high'])
+    rule9 = ctrl.Rule(levelDiff['highAdvantage'] & effect['strong'], winProb['high'])
     
     #Criação do sistema de de controlo usando as regras definidas anteriormente
     winProbCtrl = ctrl.ControlSystem([rule1, rule2, rule3, rule4, rule5, rule6, rule7, rule8, rule9])
